@@ -12,6 +12,7 @@
 #define LOWER  1
 #define RAISE  2
 #define ADJUST 3
+#define NUM    4
 
 / {
     combos {
@@ -103,16 +104,34 @@
             display-name = "Adjust";
             // Hold Lower + Raise.
             // ------------------------------------------------------------------------------------
-            // | BTCLR | BT1 | BT2 | BT3 | BT4 | BT5 |   | F1  | F2  | F3  | F4  | F5  |  F6   |
-            // |CAPSWRD|     |     |     |     |     |   | F7  | F8  | F9  | F10 | F11 |  F12  |
+            // | BTCLR | BT1 | BT2 | BT3 | BT4 | BT5 |   | F1  | F2  | F3  | F4  | F5  |  NUM  |
+            // |CAPSWRD|     |     |     |     |     |   | F7  | PGDN| PGUP| F10 | F11 |  F12  |
             // |UNLOCK |     |     |     |     | OFF |   | PGUP| PGDN|     |     |     |       |
             //                     |     |     |     |   |     |     |     |
 
             bindings = <
-&bt BT_CLR      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &kp F1     &kp F2     &kp F3   &kp F4   &kp F5   &kp F6
-&caps_word      &trans        &trans        &trans        &trans        &trans          &kp F7     &kp F8     &kp F9   &kp F10  &kp F11  &kp F12
+&bt BT_CLR      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &kp F1     &kp F2     &kp F3     &kp F4   &kp F5   &tog NUM
+&caps_word      &trans        &trans        &trans        &trans        &trans          &kp F7     &kp PG_DN  &kp PG_UP  &kp F10  &kp F11  &kp F12
 &studio_unlock  &trans        &trans        &trans        &trans        &soft_off       &kp PG_UP  &kp PG_DN  &trans   &trans   &trans   &trans
                                             &trans        &trans        &trans          &trans     &trans     &trans
+            >;
+        };
+
+        num_layer {
+            display-name = "Num";
+            // Toggle on with Adjust + top-right; release the layer keys to type.
+            // Press top-right again to exit Num.
+            // ------------------------------------------------------------------------------------
+            // |       |     |     |     |     |     |   |  /  |  7  |  8  |  9  |  *  | EXIT  |
+            // |       |     |     |     |     |     |   |  -  |  4  |  5  |  6  |  +  | ENTER |
+            // |       |     |     |     |     |     |   |  0  |  1  |  2  |  3  |  .  | BSPC  |
+            //                     |     |     |     |   |     |     |     |
+
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans    &kp FSLH   &kp N7  &kp N8  &kp N9  &kp ASTRK  &tog NUM
+&trans  &trans  &trans  &trans  &trans  &trans    &kp MINUS  &kp N4  &kp N5  &kp N6  &kp PLUS   &kp ENTER
+&trans  &trans  &trans  &trans  &trans  &trans    &kp N0     &kp N1  &kp N2  &kp N3  &kp DOT    &kp BACKSPACE
+                        &trans  &trans  &trans    &trans     &trans  &trans
             >;
         };
     };

@@ -32,7 +32,9 @@
         td_cmd_opt: td_cmd_opt {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
+            display-name = "Cmd / Option";
             tapping-term-ms = <200>;
+            // Hold for Command; tap then hold for Option.
             bindings = <&kp LEFT_COMMAND>, <&kp LEFT_ALT>;
         };
     };
